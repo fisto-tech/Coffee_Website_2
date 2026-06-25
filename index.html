@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>OBSIDIAN | The Art of Dark Roast — Premium Coffee</title>
+    <meta name="description" content="Obsidian Coffee. Uncompromising dark roast for the true connoisseur.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Using Cinzel for luxury serif, Montserrat for clean sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgDark: '#050505',
+                        surface: '#121212',
+                        copper: '#D9774E',
+                        copperLight: '#F2A679',
+                        textMain: '#F2F2F2',
+                        textMuted: '#808080'
+                    },
+                    fontFamily: {
+                        display: ['Cinzel', 'serif'],
+                        body: ['Montserrat', 'sans-serif'],
+                        tech: ['"Space Grotesk"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased font-body selection:bg-copper selection:text-bgDark">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-500 py-6 px-8 lg:px-16 border-b border-transparent" id="navbar">
+        <div class="max-w-[1600px] mx-auto flex justify-between items-center">
+            <a href="#" class="nav-logo opacity-0 font-display font-bold text-2xl tracking-[0.2em] text-white z-50 relative group">
+                OBSIDIAN
+            </a>
+            
+            <div class="hidden md:flex gap-10 items-center">
+                <a href="#philosophy" class="nav-link opacity-0 text-[11px] font-tech uppercase tracking-[0.3em] text-textMuted hover:text-white transition-colors">Philosophy</a>
+                <a href="#collection" class="nav-link opacity-0 text-[11px] font-tech uppercase tracking-[0.3em] text-textMuted hover:text-white transition-colors">Collection</a>
+                <a href="#particle-morph" class="nav-link opacity-0 text-[11px] font-tech uppercase tracking-[0.3em] text-textMuted hover:text-white transition-colors">Morph</a>
+                <a href="#roast-chamber" class="nav-link opacity-0 text-[11px] font-tech uppercase tracking-[0.3em] text-textMuted hover:text-white transition-colors">Chamber</a>
+                <a href="#customers" class="nav-link opacity-0 text-[11px] font-tech uppercase tracking-[0.3em] text-textMuted hover:text-white transition-colors">Voices</a>
+                <a href="#process" class="nav-link opacity-0 text-[11px] font-tech uppercase tracking-[0.3em] text-textMuted hover:text-white transition-colors">Process</a>
+            </div>
+            
+            <button class="hidden md:block nav-link opacity-0 px-8 py-3 bg-white text-bgDark hover:bg-copper hover:text-white transition-all duration-300 text-[11px] uppercase tracking-[0.3em] font-tech font-bold interactive-el magnetic-btn">
+                Shop Now
+            </button>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden z-50 relative text-white hover:text-copper transition-colors interactive-el" id="menu-toggle">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="fixed inset-0 bg-bgDark z-40 hidden flex-col justify-center items-center text-center gap-12" id="mobile-menu">
+        <a href="#philosophy" class="mobile-link text-4xl font-display text-textMuted hover:text-copper transition-colors">Philosophy</a>
+        <a href="#collection" class="mobile-link text-4xl font-display text-textMuted hover:text-copper transition-colors">Collection</a>
+        <a href="#bean-universe" class="mobile-link text-4xl font-display text-textMuted hover:text-copper transition-colors">Universe</a>
+        <a href="#customers" class="mobile-link text-4xl font-display text-textMuted hover:text-copper transition-colors">Voices</a>
+        <a href="#process" class="mobile-link text-4xl font-display text-textMuted hover:text-copper transition-colors">Process</a>
+        <button class="mt-8 px-12 py-4 border border-copper text-copper font-bold tracking-[0.3em] uppercase font-tech text-xs">Shop Now</button>
+    </div>
+
+    <!-- Three.js Hero Canvas -->
+    <canvas id="hero-canvas"></canvas>
+    <!-- Three.js Instanced Bean Universe Canvas -->
+    <canvas id="bean-canvas"></canvas>
+    <!-- Three.js Particle Morph Canvas -->
+    <canvas id="morph-canvas"></canvas>
+    <!-- Three.js Roast Chamber Canvas -->
+    <canvas id="roast-canvas"></canvas>
+
+    <!-- Main Content Wrapper for Lenis -->
+    <div id="main-content" class="relative z-10">
+        
+        <!-- HERO SECTION -->
+        <section class="relative w-full h-screen flex flex-col justify-center items-start overflow-hidden px-8 lg:px-24 bg-transparent pt-20 pointer-events-none">
+            <div class="max-w-[1600px] w-full mx-auto flex flex-col pointer-events-auto">
+                
+                <p class="hero-eyebrow opacity-0 font-tech text-copper tracking-[0.5em] text-[10px] md:text-xs mb-8 uppercase">Forged in the Shadows</p>
+                
+                <h1 class="text-5xl md:text-8xl lg:text-[9rem] font-display font-bold leading-[1.05] mb-8 max-w-5xl">
+                    <span class="line-reveal"><span class="hero-word clip-text inline-block text-white">Darkness</span></span>
+                    <span class="line-reveal"><span class="hero-word clip-text inline-block text-white">Perfected.</span></span>
+                </h1>
+                
+                <p class="hero-sub opacity-0 text-sm md:text-base text-textMuted max-w-md font-body mb-14 leading-loose font-light">
+                    We push coffee to its absolute limit. Obsidian roasts are intensely dark, fiercely bold, and entirely devoid of bitterness. For the uncompromising palate.
+                </p>
+                
+                <div class="hero-cta opacity-0 flex flex-col sm:flex-row gap-8 items-center">
+                    <button class="interactive-el w-full sm:w-auto relative px-10 py-4 font-tech font-bold tracking-[0.3em] text-xs uppercase text-white border border-white/20 overflow-hidden group magnetic-btn">
+                        <span class="relative z-10 group-hover:text-bgDark transition-colors duration-500 delay-100">Explore Collection</span>
+                        <div class="absolute inset-0 bg-white transform scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.85,0,0.15,1)]"></div>
+                    </button>
+                    
+                    <a href="#philosophy" class="interactive-el flex items-center gap-4 text-xs font-tech tracking-[0.2em] uppercase text-textMuted hover:text-copper transition-colors group">
+                        <span>Scroll</span>
+                        <div class="w-10 h-[1px] bg-white/20 group-hover:bg-copper group-hover:w-16 transition-all duration-300"></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PARALLAX MARQUEE STRIP -->
+        <section class="py-6 bg-surface text-textMain font-tech font-bold text-xs md:text-sm marquee-container z-20 relative border-y border-white/5">
+            <div class="marquee-content flex items-center tracking-[0.4em] uppercase text-textMuted">
+                <span class="px-8">UNCOMPROMISING <span class="text-copper mx-8">✧</span> DARK ROAST <span class="text-copper mx-8">✧</span> SMALL BATCH <span class="text-copper mx-8">✧</span> PURE FLAVOR <span class="text-copper mx-8">✧</span></span>
+                <span class="px-8">UNCOMPROMISING <span class="text-copper mx-8">✧</span> DARK ROAST <span class="text-copper mx-8">✧</span> SMALL BATCH <span class="text-copper mx-8">✧</span> PURE FLAVOR <span class="text-copper mx-8">✧</span></span>
+                <span class="px-8">UNCOMPROMISING <span class="text-copper mx-8">✧</span> DARK ROAST <span class="text-copper mx-8">✧</span> SMALL BATCH <span class="text-copper mx-8">✧</span> PURE FLAVOR <span class="text-copper mx-8">✧</span></span>
+            </div>
+        </section>
+
+        <!-- PHILOSOPHY SECTION -->
+        <section id="philosophy" class="py-32 px-8 lg:px-24 bg-bgDark z-20 relative overflow-hidden flex flex-col md:flex-row items-center gap-16 lg:gap-32">
+            <!-- Left Text -->
+            <div class="w-full md:w-1/2 phil-text flex flex-col justify-center order-2 md:order-1 max-w-[1600px] mx-auto md:mx-0">
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-display font-bold mb-10 leading-[1.1] text-white">
+                    The Art of<br><span class="text-copper">Extraction.</span>
+                </h2>
+                <p class="text-base text-textMuted mb-8 font-body leading-loose font-light">
+                    Most roasters shy away from the dark. They fear the ash, the bitterness, the loss of character. We embrace it. Through proprietary thermal profiling, we unlock deep, resonant flavors—dark chocolate, molasses, and toasted oak—without a hint of burnt harshness.
+                </p>
+                <p class="text-base text-textMuted mb-12 font-body leading-loose font-light">
+                    Obsidian is not coffee for the faint of heart. It is a bold statement, meticulously crafted for those who demand intensity and elegance in the same cup.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-12 border-t border-white/10 pt-10">
+                    <div>
+                        <div class="text-4xl font-display text-white mb-2">415°F</div>
+                        <div class="text-[10px] font-tech uppercase tracking-[0.2em] text-copper">Peak Roast Temp</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-display text-white mb-2">Zero</div>
+                        <div class="text-[10px] font-tech uppercase tracking-[0.2em] text-copper">Bitterness Guarantee</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Visual -->
+            <div class="w-full md:w-1/2 h-[500px] md:h-[700px] relative phil-img order-1 md:order-2 group">
+                <!-- Sleek dark aesthetic image placeholder -->
+                <div class="absolute inset-0 bg-surface rounded-sm overflow-hidden border border-white/5">
+                    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#1f110a] via-[#0a0503] to-[#000000] opacity-80"></div>
+                    
+                    <!-- Abstract geometric element -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 border-[1px] border-copper/30 rotate-45 group-hover:rotate-[225deg] transition-transform duration-[3s] ease-[cubic-bezier(0.25,1,0.5,1)]"></div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 border-[1px] border-white/10 -rotate-12 group-hover:rotate-[168deg] transition-transform duration-[3s] ease-[cubic-bezier(0.25,1,0.5,1)]"></div>
+                    
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dark roasted beans" class="w-full h-full object-cover opacity-30 grayscale group-hover:grayscale-0 group-hover:opacity-50 transition-all duration-[2s]">
+                    </div>
+                </div>
+                
+                <!-- Floating accent box -->
+                <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-copper/10 backdrop-blur-md border border-copper/20 hidden lg:flex flex-col justify-center items-center p-6 text-center shadow-2xl">
+                    <svg class="w-8 h-8 text-copper mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1" d="M12 2v20m-10-10h20"></path></svg>
+                    <span class="text-[10px] font-tech uppercase tracking-[0.2em] text-white">Precision<br>Crafted</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED ROASTS (COLLECTION) -->
+        <section id="collection" class="py-32 px-8 lg:px-24 bg-surface z-20 relative border-y border-white/5">
+            <div class="max-w-[1600px] mx-auto">
+                <div class="flex flex-col items-center text-center mb-20">
+                    <p class="font-tech text-copper text-[10px] tracking-[0.5em] uppercase mb-4">The Archive</p>
+                    <h2 class="text-4xl md:text-6xl font-display font-bold text-white mb-6">Our Core Roasts</h2>
+                    <div class="w-16 h-px bg-copper/50"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    
+                    <!-- Card 1 -->
+                    <div class="card-perspective interactive-el collection-card opacity-0 translate-y-16">
+                        <div class="card-inner glass-card p-10 h-full flex flex-col group cursor-pointer border border-white/5 hover:border-copper/30 transition-colors duration-500 relative overflow-hidden">
+                            <!-- Hover glow -->
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-32 bg-copper/10 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            
+                            <div class="flex justify-between items-start mb-16 relative z-10">
+                                <span class="text-[10px] font-tech text-textMuted tracking-[0.2em] uppercase">No. 01</span>
+                                <div class="w-8 h-8 border border-white/10 rounded-full flex items-center justify-center group-hover:border-copper transition-colors">
+                                    <div class="w-2 h-2 bg-textMuted rounded-full group-hover:bg-copper transition-colors"></div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="text-3xl font-display text-white mb-4 relative z-10">Void Espresso</h3>
+                            <p class="text-[10px] font-tech text-copper tracking-[0.2em] uppercase mb-6 relative z-10">French Roast</p>
+                            
+                            <p class="text-sm text-textMuted font-light leading-relaxed mb-12 flex-grow relative z-10">Our darkest profile. Notes of unsweetened cacao, black cherry, and scorched earth. Impossibly smooth finish.</p>
+                            
+                            <div class="flex justify-between items-center border-t border-white/10 pt-8 relative z-10">
+                                <span class="text-xl font-display text-white">$26</span>
+                                <span class="text-[10px] font-tech uppercase tracking-[0.2em] text-white flex items-center gap-2 group-hover:text-copper transition-colors">
+                                    Add <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M12 4v16m8-8H4"></path></svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="card-perspective interactive-el collection-card opacity-0 translate-y-16">
+                        <div class="card-inner glass-card p-10 h-full flex flex-col group cursor-pointer border border-white/5 hover:border-copper/30 transition-colors duration-500 relative overflow-hidden">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-32 bg-copper/10 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            
+                            <div class="flex justify-between items-start mb-16 relative z-10">
+                                <span class="text-[10px] font-tech text-textMuted tracking-[0.2em] uppercase">No. 02</span>
+                                <div class="w-8 h-8 border border-white/10 rounded-full flex items-center justify-center group-hover:border-copper transition-colors">
+                                    <div class="w-2 h-2 bg-textMuted rounded-full group-hover:bg-copper transition-colors"></div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="text-3xl font-display text-white mb-4 relative z-10">Abyss Blend</h3>
+                            <p class="text-[10px] font-tech text-copper tracking-[0.2em] uppercase mb-6 relative z-10">Italian Roast</p>
+                            
+                            <p class="text-sm text-textMuted font-light leading-relaxed mb-12 flex-grow relative z-10">A heavy-bodied masterpiece. Dark caramel, toasted walnut, and a hint of pipe tobacco. Built for milk drinks.</p>
+                            
+                            <div class="flex justify-between items-center border-t border-white/10 pt-8 relative z-10">
+                                <span class="text-xl font-display text-white">$24</span>
+                                <span class="text-[10px] font-tech uppercase tracking-[0.2em] text-white flex items-center gap-2 group-hover:text-copper transition-colors">
+                                    Add <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M12 4v16m8-8H4"></path></svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="card-perspective interactive-el collection-card opacity-0 translate-y-16">
+                        <div class="card-inner glass-card p-10 h-full flex flex-col group cursor-pointer border border-white/5 hover:border-copper/30 transition-colors duration-500 relative overflow-hidden">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-32 bg-copper/10 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            
+                            <div class="flex justify-between items-start mb-16 relative z-10">
+                                <span class="text-[10px] font-tech text-textMuted tracking-[0.2em] uppercase">No. 03</span>
+                                <div class="w-8 h-8 border border-white/10 rounded-full flex items-center justify-center group-hover:border-copper transition-colors">
+                                    <div class="w-2 h-2 bg-textMuted rounded-full group-hover:bg-copper transition-colors"></div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="text-3xl font-display text-white mb-4 relative z-10">Eclipse Single</h3>
+                            <p class="text-[10px] font-tech text-copper tracking-[0.2em] uppercase mb-6 relative z-10">Vienna Roast</p>
+                            
+                            <p class="text-sm text-textMuted font-light leading-relaxed mb-12 flex-grow relative z-10">Single-origin Sumatra. Earthy, dense, and deeply complex with hints of blackberry and dark spices.</p>
+                            
+                            <div class="flex justify-between items-center border-t border-white/10 pt-8 relative z-10">
+                                <span class="text-xl font-display text-white">$28</span>
+                                <span class="text-[10px] font-tech uppercase tracking-[0.2em] text-white flex items-center gap-2 group-hover:text-copper transition-colors">
+                                    Add <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M12 4v16m8-8H4"></path></svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- STATS / NUMBERS SECTION -->
+        <!-- ========================================================= -->
+        <section id="stats" class="py-28 px-8 lg:px-24 bg-bgDark z-20 relative overflow-hidden border-y border-white/5">
+            <!-- Subtle grain overlay -->
+            <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image:url('data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\'/%3E%3C/svg%3E');"></div>
+
+            <div class="max-w-[1600px] mx-auto">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-6">
+
+                    <div class="stat-item text-center group relative">
+                        <div class="stat-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-copper/10 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-full"></div>
+                        <div class="relative z-10">
+                            <div class="text-5xl md:text-7xl font-display font-bold text-white mb-3 stat-counter" data-target="12" data-suffix="+">0</div>
+                            <div class="w-8 h-px bg-copper mx-auto mb-3"></div>
+                            <div class="text-[10px] font-tech uppercase tracking-[0.3em] text-copper">Years of Craft</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-item text-center group relative">
+                        <div class="stat-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-copper/10 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-full"></div>
+                        <div class="relative z-10">
+                            <div class="text-5xl md:text-7xl font-display font-bold text-white mb-3 stat-counter" data-target="47" data-suffix="K">0</div>
+                            <div class="w-8 h-px bg-copper mx-auto mb-3"></div>
+                            <div class="text-[10px] font-tech uppercase tracking-[0.3em] text-copper">Satisfied Customers</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-item text-center group relative">
+                        <div class="stat-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-copper/10 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-full"></div>
+                        <div class="relative z-10">
+                            <div class="text-5xl md:text-7xl font-display font-bold text-white mb-3 stat-counter" data-target="9" data-suffix="">0</div>
+                            <div class="w-8 h-px bg-copper mx-auto mb-3"></div>
+                            <div class="text-[10px] font-tech uppercase tracking-[0.3em] text-copper">Origin Countries</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-item text-center group relative">
+                        <div class="stat-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-copper/10 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-full"></div>
+                        <div class="relative z-10">
+                            <div class="text-5xl md:text-7xl font-display font-bold text-white mb-3 stat-counter" data-target="100" data-suffix="%">0</div>
+                            <div class="w-8 h-px bg-copper mx-auto mb-3"></div>
+                            <div class="text-[10px] font-tech uppercase tracking-[0.3em] text-copper">Zero Bitterness</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PARTICLE MORPH SECTION -->
+        <!-- ========================================================= -->
+        <section id="particle-morph" class="relative w-full overflow-hidden" style="height:100vh; background:#020202;">
+            <!-- THREE.JS canvas container — fills full section -->
+            <div id="morph-canvas-container" class="absolute inset-0" style="z-index:1;"></div>
+
+            <!-- Left text panel — above canvas -->
+            <div class="absolute inset-0 flex" style="z-index:10; pointer-events:none;">
+                <!-- Text block on left half -->
+                <div class="w-full md:w-1/2 flex flex-col justify-center px-12 lg:px-20">
+                    <p class="font-tech text-copper text-[10px] tracking-[0.6em] uppercase mb-5 morph-label opacity-0">Particle Intelligence</p>
+                    <h2 class="text-5xl md:text-7xl font-display font-bold text-white leading-tight mb-6 morph-label opacity-0">
+                        Shape of<br><span class="text-copper">Flavor.</span>
+                    </h2>
+                    <p class="text-textMuted font-body font-light text-sm leading-relaxed morph-label opacity-0 max-w-sm">
+                        6,000 flavor particles shift between three archetypes — move your cursor to sculpt the field in real time.
+                    </p>
+                    <!-- Shape selector buttons -->
+                    <div class="flex gap-4 mt-10 morph-label opacity-0" style="pointer-events:auto;">
+                        <button id="morph-btn-0" class="morph-shape-btn active-morph px-5 py-2 border border-copper/60 text-copper font-tech text-[10px] tracking-[0.25em] uppercase transition-all duration-300" data-shape="0">Sphere</button>
+                        <button id="morph-btn-1" class="morph-shape-btn px-5 py-2 border border-white/20 text-textMuted font-tech text-[10px] tracking-[0.25em] uppercase transition-all duration-300" data-shape="1">Torus</button>
+                        <button id="morph-btn-2" class="morph-shape-btn px-5 py-2 border border-white/20 text-textMuted font-tech text-[10px] tracking-[0.25em] uppercase transition-all duration-300" data-shape="2">Galaxy</button>
+                    </div>
+                </div>
+                <!-- Right half: particles visible here (no overlay) -->
+                <div class="hidden md:block w-1/2"></div>
+            </div>
+
+            <!-- Bottom-right drag hint -->
+            <div class="absolute bottom-8 right-8 flex items-center gap-3 morph-label opacity-0" style="z-index:11; pointer-events:none;">
+                <div class="w-2 h-2 bg-copper rounded-full" style="animation: pulse-copper 2s infinite;"></div>
+                <span class="font-tech text-[9px] tracking-[0.3em] text-textMuted uppercase">Move cursor to interact</span>
+            </div>
+
+            <!-- Dark gradient on left so text is readable over particles -->
+            <div class="absolute top-0 left-0 h-full pointer-events-none" style="width:45%; background: linear-gradient(to right, #020202 60%, transparent); z-index:2;"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- THREE.JS BEAN UNIVERSE SECTION (Instanced Meshes) -->
+        <!-- ========================================================= -->
+        <section id="bean-universe" class="relative w-full bean-universe-section overflow-hidden" style="height:100vh;">
+            <!-- Bean Canvas fills this section -->
+            <!-- Overlaid content -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center z-10 pointer-events-none">
+                <p class="font-tech text-copper text-[10px] tracking-[0.6em] uppercase mb-6 opacity-0 bean-headline" data-delay="0">The Origin Field</p>
+                <h2 class="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white text-center leading-tight mb-6 opacity-0 bean-headline" data-delay="0.1">
+                    10,000 Beans.<br><span class="text-copper">One Vision.</span>
+                </h2>
+                <p class="text-textMuted font-body font-light text-sm md:text-base max-w-md text-center leading-relaxed opacity-0 bean-headline" data-delay="0.2">
+                    Every single bean is hand-selected from a single micro-lot. Move your cursor across the field to explore.
+                </p>
+            </div>
+            <!-- Vignette gradient overlay -->
+            <div class="absolute inset-0 pointer-events-none z-5" style="background: radial-gradient(ellipse at center, transparent 30%, #050505 80%);"></div>
+        </section>
+
+        <!-- PROCESS / TIMELINE SECTION -->
+        <section id="process" class="py-32 px-8 lg:px-24 bg-bgDark z-20 relative border-b border-white/5">
+            <div class="max-w-[1000px] mx-auto relative">
+                
+                <div class="text-center mb-24">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">The Methodology</h2>
+                    <p class="text-textMuted font-body font-light text-sm">Engineering the perfect dark roast.</p>
+                </div>
+
+                <!-- Vertical Line -->
+                <div class="absolute left-4 md:left-1/2 top-48 bottom-0 w-px bg-white/10 md:-translate-x-1/2 z-0">
+                    <div class="w-full bg-copper h-0 timeline-progress origin-top"></div>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between mb-24 timeline-step group">
+                    <div class="hidden md:block w-[45%] text-right pr-12">
+                        <h3 class="text-2xl font-display text-white mb-3">Sourcing</h3>
+                        <p class="text-sm text-textMuted font-light leading-relaxed">We select strictly high-altitude, dense beans capable of withstanding extreme thermal pressure without disintegrating.</p>
+                    </div>
+                    
+                    <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-bgDark border-2 border-white/30 rounded-full md:-translate-x-1/2 transform transition-colors duration-500 group-hover:border-copper group-hover:bg-copper mt-2 md:mt-0 shadow-[0_0_15px_rgba(217,119,78,0)] group-hover:shadow-[0_0_15px_rgba(217,119,78,0.5)]"></div>
+                    
+                    <div class="pl-12 md:pl-0 md:w-[45%]">
+                        <div class="md:hidden">
+                            <h3 class="text-2xl font-display text-white mb-3">Sourcing</h3>
+                            <p class="text-sm text-textMuted font-light leading-relaxed">We select strictly high-altitude, dense beans capable of withstanding extreme thermal pressure without disintegrating.</p>
+                        </div>
+                        <span class="text-[10px] font-tech text-copper tracking-[0.2em] uppercase hidden md:block">01. Origin Selection</span>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between mb-24 timeline-step group">
+                    <div class="hidden md:block w-[45%] text-right pr-12">
+                        <span class="text-[10px] font-tech text-copper tracking-[0.2em] uppercase">02. Thermal Profiling</span>
+                    </div>
+                    
+                    <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-bgDark border-2 border-white/30 rounded-full md:-translate-x-1/2 transform transition-colors duration-500 group-hover:border-copper group-hover:bg-copper mt-2 md:mt-0 shadow-[0_0_15px_rgba(217,119,78,0)] group-hover:shadow-[0_0_15px_rgba(217,119,78,0.5)]"></div>
+                    
+                    <div class="pl-12 md:w-[45%]">
+                        <h3 class="text-2xl font-display text-white mb-3">Prolonged Roast</h3>
+                        <p class="text-sm text-textMuted font-light leading-relaxed">Roasting low and slow. We extend the development time post-first crack by 40% compared to standard dark roasts to caramelize every sugar molecule.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between timeline-step group">
+                    <div class="hidden md:block w-[45%] text-right pr-12">
+                        <h3 class="text-2xl font-display text-white mb-3">Curing</h3>
+                        <p class="text-sm text-textMuted font-light leading-relaxed">Our dark roasts rest in climate-controlled environments for 7 days, allowing volatile CO2 to dissipate and complex oils to stabilize on the bean surface.</p>
+                    </div>
+                    
+                    <div class="absolute left-4 md:left-1/2 w-3 h-3 bg-bgDark border-2 border-white/30 rounded-full md:-translate-x-1/2 transform transition-colors duration-500 group-hover:border-copper group-hover:bg-copper mt-2 md:mt-0 shadow-[0_0_15px_rgba(217,119,78,0)] group-hover:shadow-[0_0_15px_rgba(217,119,78,0.5)]"></div>
+                    
+                    <div class="pl-12 md:pl-0 md:w-[45%]">
+                        <div class="md:hidden">
+                            <h3 class="text-2xl font-display text-white mb-3">Curing</h3>
+                            <p class="text-sm text-textMuted font-light leading-relaxed">Our dark roasts rest in climate-controlled environments for 7 days, allowing volatile CO2 to dissipate and complex oils to stabilize on the bean surface.</p>
+                        </div>
+                        <span class="text-[10px] font-tech text-copper tracking-[0.2em] uppercase hidden md:block">03. The Resting Phase</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ROAST CHAMBER SECTION -->
+        <!-- ========================================================= -->
+        <section id="roast-chamber" class="relative w-full flex" style="height:100vh; background:#060301;">
+
+            <!-- LEFT PANEL: Text (exactly 50%) -->
+            <div class="w-full md:w-1/2 relative z-20 flex flex-col justify-center px-12 lg:px-20 bg-transparent" style="background: linear-gradient(to right, #060301 80%, transparent);">
+                <p class="font-tech text-copper text-[10px] tracking-[0.6em] uppercase mb-5 roast-label opacity-0">Precision Roasting</p>
+                <h2 class="text-5xl md:text-6xl lg:text-7xl font-display font-bold text-white leading-tight mb-6 roast-label opacity-0">
+                    The Roast<br><span class="text-copper">Chamber.</span>
+                </h2>
+                <p class="text-textMuted font-body font-light text-sm leading-relaxed max-w-sm mb-10 roast-label opacity-0">
+                    A live 3D simulation of our proprietary roasting drum. Drag to spin. Watch 400 beans tumble at 415°F.
+                </p>
+
+                <!-- Temperature gauge -->
+                <div class="roast-label opacity-0">
+                    <div class="flex items-center gap-4 mb-3">
+                        <span class="font-tech text-[10px] text-textMuted uppercase tracking-[0.25em]">Roast Temp</span>
+                        <span id="roast-temp-display" class="font-display text-2xl text-white">72°F</span>
+                    </div>
+                    <div class="relative w-52 h-2 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.08);">
+                        <div id="roast-temp-bar" class="h-full rounded-full" style="width:0%; background: linear-gradient(90deg, #1a6b3c, #d9774e, #ff3300); transition: width 0.3s ease;"></div>
+                    </div>
+                    <div class="flex justify-between mt-1 w-52">
+                        <span class="font-tech text-[8px] text-textMuted uppercase">Cold</span>
+                        <span class="font-tech text-[8px] text-copper uppercase">415°F</span>
+                    </div>
+                </div>
+
+                <!-- Roast stage indicators -->
+                <div class="flex gap-3 mt-6 roast-label opacity-0">
+                    <div class="roast-stage flex items-center gap-2 px-3 py-1.5 border border-white/10 rounded-sm" id="stage-drying">
+                        <div class="w-1.5 h-1.5 rounded-full bg-white/30"></div>
+                        <span class="font-tech text-[9px] text-textMuted uppercase tracking-widest">Drying</span>
+                    </div>
+                    <div class="roast-stage flex items-center gap-2 px-3 py-1.5 border border-white/10 rounded-sm" id="stage-maillard">
+                        <div class="w-1.5 h-1.5 rounded-full bg-white/30"></div>
+                        <span class="font-tech text-[9px] text-textMuted uppercase tracking-widest">Maillard</span>
+                    </div>
+                    <div class="roast-stage flex items-center gap-2 px-3 py-1.5 border border-white/10 rounded-sm" id="stage-dark">
+                        <div class="w-1.5 h-1.5 rounded-full bg-white/30"></div>
+                        <span class="font-tech text-[9px] text-textMuted uppercase tracking-widest">Dark Roast</span>
+                    </div>
+                </div>
+
+                <!-- Drag hint -->
+                <div class="flex items-center gap-3 mt-8 roast-label opacity-0">
+                    <svg class="w-5 h-5 text-copper" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M15 15l6-6m0 0l-6-6m6 6H9a6 6 0 000 12h3"/></svg>
+                    <span class="font-tech text-[9px] text-textMuted uppercase tracking-[0.3em]">Drag canvas to spin the drum</span>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: Three.js canvas (exactly 50%) -->
+            <div id="roast-canvas-container" class="w-full md:w-1/2 relative" style="z-index:5;"></div>
+
+            <!-- Subtle center separator line -->
+            <div class="absolute top-0 bottom-0 pointer-events-none" style="left:50%; width:1px; background: linear-gradient(to bottom, transparent, rgba(217,119,78,0.15), transparent); z-index:25;"></div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CUSTOMER TESTIMONIALS SECTION -->
+        <!-- ========================================================= -->
+        <section id="customers" class="py-32 px-8 lg:px-24 bg-surface z-20 relative overflow-hidden">
+            <!-- Animated background blobs -->
+            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-copper/5 blur-[120px] rounded-full pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-copper/3 blur-[100px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-[1600px] mx-auto">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-20 gap-8">
+                    <div>
+                        <p class="font-tech text-copper text-[10px] tracking-[0.5em] uppercase mb-4">Inner Circle Voices</p>
+                        <h2 class="text-4xl md:text-6xl font-display font-bold text-white leading-tight">What Our<br><span class="text-copper">Obsidians</span> Say</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 bg-copper rounded-full animate-pulse"></div>
+                        <span class="font-tech text-[10px] tracking-[0.3em] text-textMuted uppercase">4.9 / 5 Average Rating</span>
+                    </div>
+                </div>
+
+                <!-- Testimonial Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card interactive-el group relative p-8 border border-white/5 hover:border-copper/30 transition-all duration-500 cursor-default overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);">
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700" style="background: radial-gradient(ellipse at top left, rgba(217,119,78,0.08) 0%, transparent 60%);"></div>
+                        <div class="relative z-10">
+                            <!-- Stars -->
+                            <div class="flex gap-1 mb-6">
+                                <span class="text-copper text-sm">★★★★★</span>
+                            </div>
+                            <!-- Quote -->
+                            <p class="text-white/80 font-body font-light leading-relaxed text-sm mb-8 italic">&ldquo;The Void Espresso is unlike anything I've had before. Dark, rich, and impossibly smooth. I've completely abandoned my old brand. This is the only coffee I'll drink.&rdquo;</p>
+                            <!-- Author -->
+                            <div class="flex items-center gap-4 border-t border-white/10 pt-6">
+                                <div class="customer-avatar w-12 h-12 rounded-full flex items-center justify-center text-bgDark font-display font-bold text-lg flex-shrink-0" style="background: linear-gradient(135deg, #D9774E, #F2A679);">A</div>
+                                <div>
+                                    <div class="text-white font-tech font-bold text-xs tracking-[0.15em] uppercase">Alexandra M.</div>
+                                    <div class="text-copper text-[10px] font-tech tracking-[0.1em] uppercase mt-1">Verified Member · NYC</div>
+                                </div>
+                                <div class="ml-auto">
+                                    <div class="w-8 h-8 border border-white/10 rounded-full flex items-center justify-center group-hover:border-copper transition-colors">
+                                        <svg class="w-3 h-3 text-textMuted group-hover:text-copper transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 — Featured -->
+                    <div class="testimonial-card interactive-el group relative p-8 border border-copper/20 hover:border-copper/60 transition-all duration-500 cursor-default overflow-hidden md:scale-105 z-10" style="background: linear-gradient(135deg, rgba(217,119,78,0.08) 0%, rgba(5,5,5,0.95) 60%);">
+                        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-copper/30 to-transparent"></div>
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700" style="background: radial-gradient(ellipse at center, rgba(217,119,78,0.12) 0%, transparent 70%);"></div>
+                        <div class="relative z-10">
+                            <!-- Featured badge -->
+                            <div class="inline-flex items-center gap-2 px-3 py-1 border border-copper/30 mb-6">
+                                <div class="w-1 h-1 bg-copper rounded-full"></div>
+                                <span class="font-tech text-[9px] text-copper tracking-[0.3em] uppercase">Featured Review</span>
+                            </div>
+                            <!-- Stars -->
+                            <div class="flex gap-1 mb-6">
+                                <span class="text-copper text-sm">★★★★★</span>
+                            </div>
+                            <!-- Quote -->
+                            <p class="text-white/90 font-body font-light leading-relaxed text-sm mb-8 italic">&ldquo;I've visited coffee roasters across three continents. Obsidian's Eclipse Single Origin from Sumatra is genuinely one of the most complex, layered cups I've ever experienced. It's art in liquid form.&rdquo;</p>
+                            <!-- Author -->
+                            <div class="flex items-center gap-4 border-t border-copper/20 pt-6">
+                                <div class="customer-avatar w-12 h-12 rounded-full flex items-center justify-center text-bgDark font-display font-bold text-lg flex-shrink-0" style="background: linear-gradient(135deg, #F2A679, #D9774E);">R</div>
+                                <div>
+                                    <div class="text-white font-tech font-bold text-xs tracking-[0.15em] uppercase">Rafael S.</div>
+                                    <div class="text-copper text-[10px] font-tech tracking-[0.1em] uppercase mt-1">Verified Member · São Paulo</div>
+                                </div>
+                                <div class="ml-auto">
+                                    <div class="w-8 h-8 border border-copper/30 rounded-full flex items-center justify-center group-hover:border-copper transition-colors">
+                                        <svg class="w-3 h-3 text-copper" fill="currentColor" viewBox="0 0 24 24"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card interactive-el group relative p-8 border border-white/5 hover:border-copper/30 transition-all duration-500 cursor-default overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);">
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700" style="background: radial-gradient(ellipse at top right, rgba(217,119,78,0.08) 0%, transparent 60%);"></div>
+                        <div class="relative z-10">
+                            <!-- Stars -->
+                            <div class="flex gap-1 mb-6">
+                                <span class="text-copper text-sm">★★★★★</span>
+                            </div>
+                            <!-- Quote -->
+                            <p class="text-white/80 font-body font-light leading-relaxed text-sm mb-8 italic">&ldquo;The Abyss Blend with oat milk is transcendent. The dark caramel notes cut through beautifully. My morning ritual has been completely elevated since discovering Obsidian.&rdquo;</p>
+                            <!-- Author -->
+                            <div class="flex items-center gap-4 border-t border-white/10 pt-6">
+                                <div class="customer-avatar w-12 h-12 rounded-full flex items-center justify-center text-bgDark font-display font-bold text-lg flex-shrink-0" style="background: linear-gradient(135deg, #b05a2e, #D9774E);">Y</div>
+                                <div>
+                                    <div class="text-white font-tech font-bold text-xs tracking-[0.15em] uppercase">Yuki T.</div>
+                                    <div class="text-copper text-[10px] font-tech tracking-[0.1em] uppercase mt-1">Verified Member · Tokyo</div>
+                                </div>
+                                <div class="ml-auto">
+                                    <div class="w-8 h-8 border border-white/10 rounded-full flex items-center justify-center group-hover:border-copper transition-colors">
+                                        <svg class="w-3 h-3 text-textMuted group-hover:text-copper transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="testimonial-card interactive-el group relative p-8 border border-white/5 hover:border-copper/30 transition-all duration-500 cursor-default overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);">
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700" style="background: radial-gradient(ellipse at bottom left, rgba(217,119,78,0.08) 0%, transparent 60%);"></div>
+                        <div class="relative z-10">
+                            <div class="flex gap-1 mb-6">
+                                <span class="text-copper text-sm">★★★★★</span>
+                            </div>
+                            <p class="text-white/80 font-body font-light leading-relaxed text-sm mb-8 italic">&ldquo;As a barista for eight years, I've seen countless dark roasts. Obsidian is the only brand I recommend to customers who want maximum boldness without any of the charred aftertaste.&rdquo;</p>
+                            <div class="flex items-center gap-4 border-t border-white/10 pt-6">
+                                <div class="customer-avatar w-12 h-12 rounded-full flex items-center justify-center text-bgDark font-display font-bold text-lg flex-shrink-0" style="background: linear-gradient(135deg, #8B4513, #D9774E);">M</div>
+                                <div>
+                                    <div class="text-white font-tech font-bold text-xs tracking-[0.15em] uppercase">Marco A.</div>
+                                    <div class="text-copper text-[10px] font-tech tracking-[0.1em] uppercase mt-1">Pro Barista · Milan</div>
+                                </div>
+                                <div class="ml-auto">
+                                    <div class="w-8 h-8 border border-white/10 rounded-full flex items-center justify-center group-hover:border-copper transition-colors">
+                                        <svg class="w-3 h-3 text-textMuted group-hover:text-copper transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 5 -->
+                    <div class="testimonial-card interactive-el group relative p-8 border border-white/5 hover:border-copper/30 transition-all duration-500 cursor-default overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);">
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700" style="background: radial-gradient(ellipse at bottom right, rgba(217,119,78,0.08) 0%, transparent 60%);"></div>
+                        <div class="relative z-10">
+                            <div class="flex gap-1 mb-6">
+                                <span class="text-copper text-sm">★★★★☆</span>
+                            </div>
+                            <p class="text-white/80 font-body font-light leading-relaxed text-sm mb-8 italic">&ldquo;Finally, a subscription service that doesn't disappoint. Every bag from Obsidian is consistent, fresh, and absolutely perfect. The Eclipse Single Origin changed my entire perspective on what coffee can be.&rdquo;</p>
+                            <div class="flex items-center gap-4 border-t border-white/10 pt-6">
+                                <div class="customer-avatar w-12 h-12 rounded-full flex items-center justify-center text-bgDark font-display font-bold text-lg flex-shrink-0" style="background: linear-gradient(135deg, #D9774E, #c05a30);">S</div>
+                                <div>
+                                    <div class="text-white font-tech font-bold text-xs tracking-[0.15em] uppercase">Sophie L.</div>
+                                    <div class="text-copper text-[10px] font-tech tracking-[0.1em] uppercase mt-1">Subscriber · Paris</div>
+                                </div>
+                                <div class="ml-auto">
+                                    <div class="w-8 h-8 border border-white/10 rounded-full flex items-center justify-center group-hover:border-copper transition-colors">
+                                        <svg class="w-3 h-3 text-textMuted group-hover:text-copper transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 6 -->
+                    <div class="testimonial-card interactive-el group relative p-8 border border-white/5 hover:border-copper/30 transition-all duration-500 cursor-default overflow-hidden" style="background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);">
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700" style="background: radial-gradient(ellipse at top, rgba(217,119,78,0.08) 0%, transparent 60%);"></div>
+                        <div class="relative z-10">
+                            <div class="flex gap-1 mb-6">
+                                <span class="text-copper text-sm">★★★★★</span>
+                            </div>
+                            <p class="text-white/80 font-body font-light leading-relaxed text-sm mb-8 italic">&ldquo;The packaging alone is a work of art. But the coffee inside? Otherworldly. Void Espresso as a double shot is my non-negotiable morning weapon. No other coffee comes close.&rdquo;</p>
+                            <div class="flex items-center gap-4 border-t border-white/10 pt-6">
+                                <div class="customer-avatar w-12 h-12 rounded-full flex items-center justify-center text-bgDark font-display font-bold text-lg flex-shrink-0" style="background: linear-gradient(135deg, #E8955C, #D9774E);">K</div>
+                                <div>
+                                    <div class="text-white font-tech font-bold text-xs tracking-[0.15em] uppercase">Kieran O.</div>
+                                    <div class="text-copper text-[10px] font-tech tracking-[0.1em] uppercase mt-1">Inner Circle · London</div>
+                                </div>
+                                <div class="ml-auto">
+                                    <div class="w-8 h-8 border border-white/10 rounded-full flex items-center justify-center group-hover:border-copper transition-colors">
+                                        <svg class="w-3 h-3 text-textMuted group-hover:text-copper transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Bottom Trust Bar -->
+                <div class="mt-20 pt-10 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="flex items-center gap-6">
+                        <div class="flex -space-x-3">
+                            <div class="w-10 h-10 rounded-full border-2 border-surface flex items-center justify-center font-display text-sm font-bold text-bgDark" style="background: linear-gradient(135deg, #D9774E, #F2A679);">A</div>
+                            <div class="w-10 h-10 rounded-full border-2 border-surface flex items-center justify-center font-display text-sm font-bold text-bgDark" style="background: linear-gradient(135deg, #F2A679, #D9774E);">R</div>
+                            <div class="w-10 h-10 rounded-full border-2 border-surface flex items-center justify-center font-display text-sm font-bold text-bgDark" style="background: linear-gradient(135deg, #b05a2e, #D9774E);">Y</div>
+                            <div class="w-10 h-10 rounded-full border-2 border-surface flex items-center justify-center font-display text-sm font-bold text-bgDark" style="background: linear-gradient(135deg, #D9774E, #c05a30);">M</div>
+                            <div class="w-10 h-10 rounded-full border-2 border-surface flex items-center justify-center font-tech text-[9px] text-white" style="background: rgba(255,255,255,0.05); border-color: rgba(217,119,78,0.3);">+47K</div>
+                        </div>
+                        <div>
+                            <div class="text-white font-tech font-bold text-xs tracking-[0.1em]">47,000+ Inner Circle Members</div>
+                            <div class="text-textMuted font-tech text-[10px] tracking-[0.1em] mt-1">Worldwide community of dark roast enthusiasts</div>
+                        </div>
+                    </div>
+                    <button class="interactive-el magnetic-btn px-10 py-4 border border-copper text-copper font-tech font-bold text-[11px] tracking-[0.3em] uppercase hover:bg-copper hover:text-bgDark transition-all duration-300 group">
+                        <span class="flex items-center gap-3">
+                            Read All Reviews
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA / BANNER SECTION -->
+        <section class="py-32 px-8 lg:px-24 bg-surface z-20 relative overflow-hidden flex flex-col items-center justify-center text-center">
+            <!-- Background effects -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-64 bg-copper/5 blur-[100px] rounded-full pointer-events-none"></div>
+            
+            <div class="relative z-10 max-w-2xl">
+                <svg class="w-12 h-12 text-copper mx-auto mb-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                
+                <h2 class="text-5xl md:text-7xl font-display font-bold text-white mb-6">Join the Inner Circle.</h2>
+                <p class="text-textMuted text-sm md:text-base font-light mb-12">Exclusive access to micro-lot dark roasts and experimental profiles. Only for our members.</p>
+                
+                <div class="flex flex-col sm:flex-row w-full max-w-md mx-auto relative group">
+                    <input type="email" placeholder="ENTER YOUR EMAIL" class="interactive-el w-full bg-bgDark border border-white/20 text-white font-tech text-xs tracking-widest px-6 py-4 focus:outline-none focus:border-copper transition-colors">
+                    <button class="interactive-el bg-white text-bgDark font-tech font-bold text-xs tracking-widest uppercase px-8 py-4 sm:ml-2 mt-4 sm:mt-0 hover:bg-copper hover:text-white transition-colors duration-300 magnetic-btn">Submit</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-bgDark pt-24 pb-12 px-8 lg:px-24 z-20 relative border-t border-white/10">
+            <div class="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <div class="font-display font-bold text-3xl tracking-[0.2em] mb-6 text-white">OBSIDIAN</div>
+                    <p class="text-textMuted font-body text-sm max-w-md font-light leading-relaxed">We don't compromise. We roast dark, we roast bold, and we redefine the limits of flavor. Welcome to the dark side of coffee.</p>
+                </div>
+                
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-tech font-bold mb-8 tracking-[0.2em] uppercase text-[10px]">Navigation</h4>
+                    <ul class="flex flex-col gap-4 text-textMuted text-xs font-body font-light tracking-wide">
+                        <li><a href="#" class="interactive-el hover:text-copper transition-colors">Philosophy</a></li>
+                        <li><a href="#" class="interactive-el hover:text-copper transition-colors">The Collection</a></li>
+                        <li><a href="#" class="interactive-el hover:text-copper transition-colors">Process</a></li>
+                        <li><a href="#" class="interactive-el hover:text-copper transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Social -->
+                <div>
+                    <h4 class="text-white font-tech font-bold mb-8 tracking-[0.2em] uppercase text-[10px]">Social</h4>
+                    <ul class="flex flex-col gap-4 text-textMuted text-xs font-body font-light tracking-wide">
+                        <li><a href="#" class="interactive-el hover:text-copper transition-colors">Instagram</a></li>
+                        <li><a href="#" class="interactive-el hover:text-copper transition-colors">Twitter</a></li>
+                        <li><a href="#" class="interactive-el hover:text-copper transition-colors">Journal</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5">
+                <p class="text-textMuted text-[10px] font-tech tracking-[0.2em] uppercase mb-4 md:mb-0">&copy; 2026 OBSIDIAN ROASTERS. ALL RIGHTS RESERVED.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-textMuted hover:text-white text-[10px] font-tech tracking-[0.2em] uppercase transition-colors">Terms</a>
+                    <a href="#" class="text-textMuted hover:text-white text-[10px] font-tech tracking-[0.2em] uppercase transition-colors">Privacy</a>
+                </div>
+            </div>
+        </footer>
+
+    </div> <!-- End Main Content -->
+
+    <!-- Scripts -->
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Main Logic -->
+    <script src="js/main.js"></script>
+    <!-- Instanced Mesh Bean Universe & Extras -->
+    <script src="js/sections.js"></script>
+    <!-- Particle Morph + Roast Chamber -->
+    <script src="js/interactive.js"></script>
+
+</body>
+</html>

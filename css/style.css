@@ -1,0 +1,453 @@
+:root {
+    --copper: #D9774E;
+    --dark: #050505;
+    --surface: #121212;
+}
+
+body {
+    background-color: var(--dark);
+    color: #F2F2F2;
+    overflow-x: hidden;
+    cursor: none;
+}
+
+/* Preloader */
+#preloader {
+    position: fixed;
+    inset: 0;
+    background-color: var(--dark);
+    z-index: 100000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease-out;
+}
+.loader-circle {
+    width: 60px;
+    height: 60px;
+    border: 2px solid rgba(217, 119, 78, 0.2);
+    border-top-color: var(--copper);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Custom Cursor */
+.cursor-dot {
+    position: fixed;
+    top: 0; left: 0;
+    width: 8px; height: 8px;
+    background-color: var(--copper);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s;
+}
+.cursor-outline {
+    position: fixed;
+    top: 0; left: 0;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(217, 119, 78, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+}
+.cursor-outline.hovered {
+    width: 60px; height: 60px;
+    background-color: rgba(217, 119, 78, 0.1);
+    border-color: var(--copper);
+    backdrop-filter: blur(2px);
+}
+
+/* Glassmorphism */
+.glass-nav {
+    background: rgba(5, 5, 5, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(217, 119, 78, 0.1);
+}
+.glass-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.8);
+}
+
+/* Glitch Effect on Hover */
+.glitch-hover:hover {
+    animation: glitch-skew 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+@keyframes glitch-skew {
+    0% { transform: skew(0deg); }
+    20% { transform: skew(-2deg); }
+    40% { transform: skew(2deg); }
+    60% { transform: skew(-1deg); }
+    80% { transform: skew(1deg); }
+    100% { transform: skew(0deg); }
+}
+
+/* Marquee */
+.marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    display: flex;
+}
+.marquee-content {
+    display: flex;
+    flex-shrink: 0;
+    will-change: transform;
+}
+
+/* Card 3D */
+.card-perspective {
+    perspective: 2000px;
+}
+.card-inner {
+    transform-style: preserve-3d;
+    transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Reveal clip-path */
+.clip-text {
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--copper); }
+
+/* Canvas Positioning */
+#hero-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.line-reveal {
+    overflow: hidden;
+    display: block;
+}
+
+/* Bean Universe Canvas */
+#bean-canvas {
+    display: block;
+}
+
+.bean-universe-section {
+    background: #030303;
+    overflow: hidden;
+}
+
+.bean-universe-section > .absolute.inset-0.flex {
+    z-index: 10;
+}
+
+/* Stats Section */
+.stat-item {
+    position: relative;
+}
+
+.stat-counter {
+    background: linear-gradient(135deg, #ffffff 0%, #d9774e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.stat-item:hover .stat-counter {
+    transform: scale(1.05);
+}
+
+/* Testimonial Cards */
+.testimonial-card {
+    will-change: transform;
+    transform-style: preserve-3d;
+    border-radius: 2px;
+    transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.testimonial-card:hover {
+    box-shadow: 0 20px 60px -15px rgba(217, 119, 78, 0.15);
+}
+
+/* Customer Avatar */
+.customer-avatar {
+    flex-shrink: 0;
+    position: relative;
+    box-shadow: 0 0 20px rgba(217, 119, 78, 0.3);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.testimonial-card:hover .customer-avatar {
+    box-shadow: 0 0 30px rgba(217, 119, 78, 0.5);
+    transform: scale(1.05);
+}
+
+/* Star rating shimmer */
+.testimonial-card .text-copper.text-sm {
+    display: inline-block;
+    filter: drop-shadow(0 0 4px rgba(217, 119, 78, 0.5));
+}
+
+.testimonial-card:hover .text-copper.text-sm {
+    filter: drop-shadow(0 0 8px rgba(217, 119, 78, 0.8));
+    transition: filter 0.3s ease;
+}
+
+/* Trust bar avatar stack */
+.flex.-space-x-3 > div {
+    transition: transform 0.3s ease;
+}
+.flex.-space-x-3 > div:hover {
+    transform: translateY(-4px) scale(1.1) !important;
+    z-index: 10;
+    position: relative;
+}
+
+/* Floating label badge */
+.inline-flex.items-center.gap-2.px-3.py-1 {
+    position: relative;
+    overflow: hidden;
+}
+
+.inline-flex.items-center.gap-2.px-3.py-1::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(217, 119, 78, 0.1), transparent);
+    transform: translateX(-100%);
+    animation: shimmer-badge 3s ease-in-out infinite;
+}
+
+@keyframes shimmer-badge {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Stat counter number gradient */
+@keyframes count-glow {
+    0%, 100% { text-shadow: 0 0 20px rgba(217, 119, 78, 0.3); }
+    50% { text-shadow: 0 0 40px rgba(217, 119, 78, 0.6); }
+}
+
+.stat-item:hover .stat-counter {
+    animation: count-glow 2s ease-in-out infinite;
+}
+
+/* Bean Universe overlay text */
+.bean-headline {
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.8);
+}
+
+/* Pulse animation for online status */
+@keyframes pulse-copper {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+.animate-pulse {
+    animation: pulse-copper 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Stats horizontal divider accent */
+#stats::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(217, 119, 78, 0.1), transparent);
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   PARTICLE MORPH SECTION
+   ============================================================ */
+
+#particle-morph {
+    position: relative;
+    overflow: hidden;
+}
+
+#morph-canvas {
+    display: block;
+    cursor: crosshair;
+}
+
+/* Shape selector button active state */
+.active-morph {
+    border-color: rgba(217, 119, 78, 0.6) !important;
+    color: #d9774e !important;
+    background: rgba(217, 119, 78, 0.08);
+}
+
+.morph-shape-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.morph-shape-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(217,119,78,0.15), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+}
+
+.morph-shape-btn:hover::after {
+    transform: translateX(100%);
+}
+
+/* Morph canvas fills container completely */
+#morph-canvas-container {
+    position: absolute;
+    inset: 0;
+}
+
+#morph-canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+@keyframes pulse-copper {
+    0%, 100% { opacity: 1; transform: scale(1);   }
+    50%       { opacity: 0.5; transform: scale(1.4); }
+}
+
+/* ============================================================
+   ROAST CHAMBER SECTION
+   ============================================================ */
+
+/* (roast-canvas styles are defined below in the roast section) */
+
+/* Temperature bar animated shimmer */
+#roast-temp-bar {
+    position: relative;
+    overflow: hidden;
+}
+
+#roast-temp-bar::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -60%; width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    animation: temp-shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes temp-shimmer {
+    0%   { left: -60%; }
+    100% { left: 120%; }
+}
+
+/* Roast stage pill */
+.roast-stage {
+    position: relative;
+    transition: border-color 0.4s ease;
+    overflow: hidden;
+}
+
+.roast-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(217, 119, 78, 0);
+    transition: background 0.4s ease;
+}
+
+.roast-stage.active-stage::before {
+    background: rgba(217, 119, 78, 0.08);
+}
+
+/* Temperature display pulse when hot */
+@keyframes temp-pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.7; color: #ff6030; }
+}
+
+#roast-temp-display.hot {
+    animation: temp-pulse 0.8s ease-in-out infinite;
+}
+
+/* Roast Chamber: true flex layout — no CSS pseudo-elements needed */
+#roast-chamber {
+    display: flex;
+    overflow: visible;
+}
+
+/* Right-panel canvas container */
+#roast-canvas-container {
+    position: relative;
+    overflow: hidden;
+    background: #060301;
+}
+
+#roast-canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Drag cursor for roast canvas */
+#roast-canvas:active {
+    cursor: grabbing !important;
+}
+
+/* Glowing base bar under drum */
+#roast-chamber .drum-glow {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    height: 3px;
+    background: radial-gradient(ellipse, rgba(217,119,78,0.6), transparent 70%);
+    filter: blur(4px);
+    pointer-events: none;
+    z-index: 8;
+}
+
+/* Heat haze overlay on roast chamber */
+@keyframes heat-haze {
+    0%   { transform: skewX(0deg)   scaleY(1.00); }
+    25%  { transform: skewX(0.3deg) scaleY(1.01); }
+    50%  { transform: skewX(0deg)   scaleY(1.00); }
+    75%  { transform: skewX(-0.3deg)scaleY(1.01); }
+    100% { transform: skewX(0deg)   scaleY(1.00); }
+}
+
+#roast-chamber .heat-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    animation: heat-haze 3s ease-in-out infinite;
+    background: transparent;
+}
+
+/* Label fade-in states */
+.morph-label,
+.roast-label {
+    will-change: transform, opacity;
+}
