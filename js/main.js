@@ -131,20 +131,85 @@ document.addEventListener("DOMContentLoaded", () => {
         rimLight.position.set(-5, -5, -5);
         scene.add(rimLight);
 
-        // Abstract Liquid Shape (TorusKnot)
-        const geometry = new THREE.TorusKnotGeometry(2, 0.6, 200, 64);
-        
-        const material = new THREE.MeshPhysicalMaterial({
-            color: 0x0a0503,
-            metalness: 0.9,
-            roughness: 0.2,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.1,
-            emissive: 0x050201
-        });
+        // Group for scroll animation
+        const sceneGroup = new THREE.Group();
+        scene.add(sceneGroup);
 
-        const liquidMesh = new THREE.Mesh(geometry, material);
-        scene.add(liquidMesh);
+        // 1. Dynamic Liquid Espresso Core
+        const coreGeo = new THREE.SphereGeometry(2.2, 64, 64);
+        
+        // Store original positions for morphing
+        const posAttribute = coreGeo.attributes.position;
+        const originalPositions = [];
+        for (let i = 0; i < posAttribute.count; i++) {
+            originalPositions.push(new THREE.Vector3(posAttribute.getX(i), posAttribute.getY(i), posAttribute.getZ(i)));
+        }
+        
+        const coreMat = new THREE.MeshPhysicalMaterial({
+            color: 0x050100, // Deepest espresso black/brown
+            metalness: 0.7,
+            roughness: 0.1,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.05,
+            emissive: 0x1a0500, // Inner red/brown heat
+            emissiveIntensity: 0.6
+        });
+        
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        sceneGroup.add(coreMesh);
+
+        // 2. Wireframe Energy Cage (Thermal Pressure)
+        const wireGeo = new THREE.IcosahedronGeometry(2.5, 2);
+        const wireMat = new THREE.MeshBasicMaterial({
+            color: 0xd9774e,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.15,
+            blending: THREE.AdditiveBlending
+        });
+        const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+        coreMesh.add(wireMesh); // Attach to core so they move together
+
+        // 3. Swirling Crema/Grounds Accretion Disk (Particles)
+        const diskGeo = new THREE.BufferGeometry();
+        const diskCount = 4000;
+        const diskPos = new Float32Array(diskCount * 3);
+        const diskColor = new Float32Array(diskCount * 3);
+
+        const colorCopper = new THREE.Color(0xd9774e);
+        const colorDark = new THREE.Color(0x2a1005);
+
+        for(let i = 0; i < diskCount; i++) {
+            // Swirling disk distribution
+            const radius = 3.5 + Math.random() * 5.5; // spread from r=3.5 to r=9
+            const theta = Math.random() * Math.PI * 2;
+            const y = (Math.random() - 0.5) * (1.5 - (radius - 3.5) * 0.15); // thicker in middle, tapers off
+            
+            diskPos[i*3] = radius * Math.cos(theta);
+            diskPos[i*3+1] = y;
+            diskPos[i*3+2] = radius * Math.sin(theta);
+            
+            // Color interpolation based on distance & random factor
+            const mixRatio = Math.random() * 0.8 + 0.2;
+            const c = colorCopper.clone().lerp(colorDark, mixRatio);
+            diskColor[i*3] = c.r;
+            diskColor[i*3+1] = c.g;
+            diskColor[i*3+2] = c.b;
+        }
+        
+        diskGeo.setAttribute('position', new THREE.BufferAttribute(diskPos, 3));
+        diskGeo.setAttribute('color', new THREE.BufferAttribute(diskColor, 3));
+
+        const diskMat = new THREE.PointsMaterial({
+            size: 0.04,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.8,
+            blending: THREE.AdditiveBlending
+        });
+        const diskParticles = new THREE.Points(diskGeo, diskMat);
+        diskParticles.rotation.x = Math.PI * 0.15; // tilt the disk slightly
+        sceneGroup.add(diskParticles);
 
         // Floating particles
         const partGeo = new THREE.BufferGeometry();
@@ -179,22 +244,43 @@ document.addEventListener("DOMContentLoaded", () => {
         function animate() {
             const time = clock.getElapsedTime();
 
-            // Rotate main object
-            liquidMesh.rotation.y = time * 0.1;
-            liquidMesh.rotation.x = time * 0.05;
-            liquidMesh.rotation.z = time * 0.08;
+            // 1. Dynamic Vertex Morphing for Liquid Core
+            const positions = coreGeo.attributes.position;
+            for (let i = 0; i < positions.count; i++) {
+                const orig = originalPositions[i];
+                // Smooth noise-like displacement using combined sine waves
+                const noise = Math.sin(orig.x * 1.5 + time * 1.5) * 
+                              Math.cos(orig.y * 1.5 + time * 1.2) * 
+                              Math.sin(orig.z * 1.5 + time * 1.8);
+                
+                // Displace outward along the normal (which is proportional to orig position for a sphere)
+                const displacement = 1 + noise * 0.1; // 10% vertex displacement
+                
+                positions.setXYZ(i, orig.x * displacement, orig.y * displacement, orig.z * displacement);
+            }
+            positions.needsUpdate = true;
+            coreGeo.computeVertexNormals(); // Recompute for proper lighting reflections
 
-            // Morphing effect by scaling sine wave
-            const scale = 1 + Math.sin(time * 0.5) * 0.05;
-            liquidMesh.scale.set(scale, scale, scale);
+            // Rotate core
+            coreMesh.rotation.y = time * 0.15;
+            coreMesh.rotation.z = time * 0.05;
+
+            // Wireframe pulse
+            const pulse = 1 + Math.sin(time * 2.5) * 0.03;
+            wireMesh.scale.set(pulse, pulse, pulse);
+            wireMesh.rotation.y = -time * 0.2; // Counter-rotate
+
+            // Rotate accretion disk
+            diskParticles.rotation.y = time * 0.1;
 
             // Parallax with mouse
             camera.position.x += (mouseTargetX * 1 - camera.position.x) * 0.02;
             camera.position.y += (mouseTargetY * 1 - camera.position.y) * 0.02;
             camera.lookAt(scene.position);
 
-            // Rotate particles
+            // Ambient particles slow rotation
             particles.rotation.y = time * 0.02;
+            particles.rotation.x = time * 0.01;
 
             renderer.render(scene, camera);
             requestAnimationFrame(animate);
@@ -203,7 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Scroll trigger to move and fade mesh
         const isMobile = window.innerWidth < 768;
-        gsap.to(liquidMesh.position, {
+        gsap.to(sceneGroup.position, {
             y: isMobile ? -5 : -3,
             x: isMobile ? 0 : 5,
             scrollTrigger: {
@@ -227,19 +313,34 @@ document.addEventListener("DOMContentLoaded", () => {
        4. GSAP ANIMATIONS
        ========================================================= */
     
-    // Initial Load Timeline
-    // Adjust delay slightly to account for preloader
-    const tl = gsap.timeline({ defaults: { ease: "power4.out" }, delay: 1.5 });
-    
-    tl.to(".nav-logo", { opacity: 1, duration: 1 })
-      .to(".nav-link", { opacity: 1, stagger: 0.1, duration: 0.8 }, "-=0.6")
-      .to(".hero-eyebrow", { opacity: 1, y: 0, duration: 0.8 }, "-=0.4")
-      .fromTo(".hero-word", 
-          { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)", y: 50 }, 
-          { clipPath: "polygon(0 0%, 100% 0%, 100% 100%, 0 100%)", y: 0, stagger: 0.2, duration: 1.2 }, "-=0.6"
-      )
-      .to(".hero-sub", { opacity: 1, y: 0, duration: 0.8 }, "-=0.8")
-      .to(".hero-cta", { opacity: 1, y: 0, duration: 0.8 }, "-=0.6");
+    // Initial Load Timeline for Navbar
+    const navTl = gsap.timeline({ defaults: { ease: "power4.out" }, delay: 1.5 });
+    navTl.to(".nav-logo", { opacity: 1, duration: 1 })
+         .to(".nav-link", { opacity: 1, stagger: 0.1, duration: 0.8 }, "-=0.6");
+
+    // Hero Text Scroll Animation
+    // We wrap this in a setTimeout so it initializes after the preloader finishes
+    setTimeout(() => {
+        const heroTl = gsap.timeline({ 
+            defaults: { ease: "power4.out" },
+            scrollTrigger: {
+                trigger: "#main-content > section:first-of-type",
+                start: "top 80%",
+                end: "top -20%", // Reverses when scrolled down 20% of viewport
+                toggleActions: "play reverse play reverse"
+            }
+        });
+        
+        heroTl.fromTo(".hero-eyebrow", { y: -50, opacity: 0 }, { opacity: 1, y: 0, duration: 0.8 })
+              .fromTo(".hero-word", 
+                  { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)", y: 50 }, 
+                  { clipPath: "polygon(0 0%, 100% 0%, 100% 100%, 0 100%)", y: 0, stagger: 0.2, duration: 1.2 }, "-=0.4"
+              )
+              .fromTo(".hero-sub", { x: 50, opacity: 0 }, { opacity: 1, x: 0, duration: 0.8 }, "-=0.8")
+              .fromTo(".hero-cta", { y: 50, opacity: 0 }, { opacity: 1, y: 0, duration: 0.8 }, "-=0.6");
+              
+        ScrollTrigger.refresh();
+    }, 1500);
 
     // Navbar Glass Effect
     window.addEventListener('scroll', () => {
@@ -262,11 +363,34 @@ document.addEventListener("DOMContentLoaded", () => {
         repeat: -1
     });
 
-    // Philosophy Parallax
-    gsap.fromTo(".phil-text", 
-        { y: 50, opacity: 0 }, 
-        { y: 0, opacity: 1, duration: 1, scrollTrigger: { trigger: "#philosophy", start: "top 70%" } }
-    );
+    // Global Text Animations
+    gsap.utils.toArray('.anim-down').forEach(el => {
+        gsap.fromTo(el, 
+            { y: -60, opacity: 0 }, 
+            { y: 0, opacity: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play reverse play reverse" } }
+        );
+    });
+
+    gsap.utils.toArray('.anim-left').forEach(el => {
+        gsap.fromTo(el, 
+            { x: 60, opacity: 0 }, 
+            { x: 0, opacity: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play reverse play reverse" } }
+        );
+    });
+
+    gsap.utils.toArray('.anim-right').forEach(el => {
+        gsap.fromTo(el, 
+            { x: -60, opacity: 0 }, 
+            { x: 0, opacity: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play reverse play reverse" } }
+        );
+    });
+
+    gsap.utils.toArray('.anim-up').forEach(el => {
+        gsap.fromTo(el, 
+            { y: 60, opacity: 0 }, 
+            { y: 0, opacity: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play reverse play reverse" } }
+        );
+    });
 
     // Collection 3D Cards
     // 1. Tilt
@@ -288,10 +412,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // 2. Entrance
-    gsap.to(".collection-card", {
-        y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power3.out",
-        scrollTrigger: { trigger: "#collection", start: "top 60%" }
+    const collectionTl = gsap.timeline({
+        scrollTrigger: { 
+            trigger: "#collection", 
+            start: "top 60%", 
+            toggleActions: "play reverse play reverse" 
+        }
     });
+
+    collectionTl.to(".collection-card", {
+        y: 0, opacity: 1, stagger: 0.2, duration: 0.8, ease: "power3.out"
+    })
+    .fromTo(".collection-card h3", 
+        { y: -30, opacity: 0 }, 
+        { y: 0, opacity: 1, stagger: 0.2, duration: 0.6, ease: "power3.out" }, 
+        "-=0.8"
+    )
+    .fromTo(".collection-card p", 
+        { x: 40, opacity: 0 }, 
+        { x: 0, opacity: 1, stagger: 0.1, duration: 0.6, ease: "power3.out" }, 
+        "-=0.8"
+    );
 
     // Timeline Process Animation
     const timelineSteps = document.querySelectorAll('.timeline-step');
@@ -313,6 +454,7 @@ document.addEventListener("DOMContentLoaded", () => {
             scrollTrigger: {
                 trigger: step,
                 start: "top 75%",
+                toggleActions: "play reverse play reverse"
             }
         });
     });

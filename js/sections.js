@@ -346,12 +346,14 @@ document.addEventListener('DOMContentLoaded', () => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     animateCounter(entry.target);
-                    observer.unobserve(entry.target);
+                } else {
+                    // Reset to 0 when out of view so it counts up again next time
+                    entry.target.textContent = "0" + (entry.target.getAttribute('data-suffix') || '');
                 }
             });
-        }, { threshold: 0.5 });
+        }, { threshold: 0.1 });
 
-        counters.forEach(counter => observer.observe(counter));
+        counters.forEach(c => observer.observe(c));
     };
 
     initStatCounters();
